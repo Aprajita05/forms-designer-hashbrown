@@ -1,0 +1,34 @@
+{
+  "name": "forms-designer-server",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/forms-designer-server/src",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/forms-designer-server",
+        "main": "apps/forms-designer-server/src/main.ts",
+        "tsConfig": "apps/forms-designer-server/tsconfig.app.json",
+        "assets": ["apps/forms-designer-server/src/assets"]
+      }
+    },
+    "serve": {
+      "executor": "@nx/js:node",
+      "options": {
+        "buildTarget": "forms-designer-server:build"
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "forms-designer-server:build:production"
+        },
+        "development": {
+          "buildTarget": "forms-designer-server:build:development"
+        }
+      },
+      "defaultConfiguration": "development"
+    }
+  },
+  "tags": []
+}
